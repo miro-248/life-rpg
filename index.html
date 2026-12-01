@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111827">
+<meta name="description" content="Life RPG — личная система задач, привычек и развития.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Life RPG</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#141c2e;--panel2:#1b2740;--line:#293650;--text:#edf2ff;--muted:#9ba9c2;--accent:#8b9cff;--accent2:#b3bdff;--good:#67d5a4;--danger:#ff8290;--shadow:0 12px 35px #0003}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1b2850 0,#0b1020 48%);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.app{max-width:1050px;margin:auto;padding:22px 18px 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.brand{display:flex;align-items:center;gap:12px}.logo{width:43px;height:43px;border-radius:14px;background:linear-gradient(135deg,#9aa8ff,#6d7df0);display:grid;place-items:center;color:#11182e;font-size:23px;font-weight:900}.brand h1{font-size:20px;margin:0;letter-spacing:.3px}.brand p{margin:1px 0 0;color:var(--muted);font-size:12px}.top-actions{display:flex;gap:8px}.icon-btn,.btn,.tab{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:11px;padding:9px 13px}.icon-btn{width:40px;height:40px;padding:0}.btn.primary{background:var(--accent);color:#11182e;border-color:var(--accent);font-weight:750}.btn.ghost{background:transparent}.hero{background:linear-gradient(120deg,#1a2744,#17213a);border:1px solid #344466;border-radius:20px;padding:20px;box-shadow:var(--shadow);margin-bottom:15px}.hero-top{display:flex;justify-content:space-between;align-items:center;gap:15px}.eyebrow{font-size:11px;color:#b5c0e0;letter-spacing:1.8px;text-transform:uppercase}.hero h2{font-size:25px;margin:5px 0 2px}.sub{color:var(--muted);font-size:13px}.level-pill{border:1px solid #52638b;background:#263556;border-radius:12px;padding:8px 12px;text-align:center;min-width:80px}.level-pill strong{display:block;font-size:22px}.progress{height:9px;background:#0e172b;border-radius:20px;overflow:hidden;margin-top:15px}.progress>span{display:block;height:100%;background:linear-gradient(90deg,#8294ff,#b6c0ff);border-radius:20px;transition:width .2s}.progress-label{display:flex;justify-content:space-between;color:#b9c5e1;font-size:12px;margin-top:7px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px}.stat strong{font-size:22px;display:block}.stat span{font-size:12px;color:var(--muted)}.tabs{display:flex;gap:7px;overflow:auto;padding-bottom:5px;margin-bottom:16px}.tab{white-space:nowrap;color:var(--muted)}.tab.active{background:#273455;border-color:#6375b6;color:#fff}.view{display:none}.view.active{display:block}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:5px 0 12px}.section-head h3{margin:0;font-size:17px}.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}.stack{display:grid;gap:12px}.task{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0;padding-bottom:0}.check{width:24px;height:24px;flex:0 0 24px;border-radius:8px;border:1px solid #62718f;background:transparent;color:#11182e;font-weight:900}.check.done{background:var(--good);border-color:var(--good)}.task-main{flex:1;min-width:0}.task-title{font-weight:600;overflow-wrap:anywhere}.task-title.done{text-decoration:line-through;color:var(--muted)}.meta{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}.chip{font-size:11px;color:#c0cbe0;background:var(--panel2);border-radius:20px;padding:3px 7px}.task-actions{display:flex;gap:5px}.tiny{border:0;background:transparent;color:var(--muted);padding:5px}.field{display:grid;gap:5px;margin-bottom:10px}.field label{font-size:12px;color:var(--muted)}input,select{width:100%;background:#0e1729;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px 11px;min-width:0}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.skill{margin:13px 0}.skill-head{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:6px}.skill .progress{margin:0;height:7px;background:#0c1424}.skill .progress span{background:linear-gradient(90deg,#68c9b1,#9be4c9)}.reward{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.reward:last-child{border:0}.muted{color:var(--muted)}.small{font-size:12px}.achievement{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.achievement:last-child{border:0}.achievement-icon{font-size:23px}.status{font-size:11px;border-radius:20px;padding:4px 8px;background:#263344;color:#aab6ca}.status.unlocked{background:#163b35;color:#8ce3c1}.notice{min-height:20px;color:var(--good);font-size:12px;margin-top:8px}.footer{margin-top:18px;color:var(--muted);font-size:11px;text-align:center}.empty{color:var(--muted);font-size:13px;padding:12px 0}.danger{color:var(--danger)}.backup{display:flex;gap:8px;flex-wrap:wrap}.hidden{display:none!important}
+@media(max-width:700px){.app{padding:15px 12px 35px}.grid{grid-template-columns:1fr}.hero{padding:16px}.hero h2{font-size:22px}.stats{gap:7px}.stat{padding:11px}.stat strong{font-size:19px}.form-grid{grid-template-columns:1fr 1fr}.top-actions .label{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+ <div class="brand"><div class="logo">✦</div><div><h1>Life RPG</h1><p>Твоя система личного прогресса</p></div></div>
+ <div class="top-actions"><button class="icon-btn" id="installBtn" title="Установить приложение" hidden>↓</button><button class="icon-btn" id="themeBtn" title="Сменить тему">☼</button></div>
+</header>
+<section class="hero">
+ <div class="hero-top"><div><div class="eyebrow">PLAYER PROFILE</div><h2 id="greeting">Твой путь развития</h2><div class="sub" id="todayLabel"></div></div><div class="level-pill"><span class="small muted">УРОВЕНЬ</span><strong id="level">1</strong></div></div>
+ <div class="progress"><span id="xpBar" style="width:0%"></span></div><div class="progress-label"><span id="xpText">0 / 250 XP</span><span id="xpRemain">250 XP до уровня</span></div>
+</section>
+<section class="stats">
+ <div class="stat"><strong id="totalXp">0</strong><span>⭐ Всего опыта</span></div>
+ <div class="stat"><strong id="coins">0</strong><span>🪙 Монеты</span></div>
+ <div class="stat"><strong id="streak">0</strong><span>🔥 Серия дней</span></div>
+</section>
+<nav class="tabs">
+ <button class="tab active" data-tab="overview">Обзор</button><button class="tab" data-tab="tasks">Задания</button><button class="tab" data-tab="skills">Навыки</button><button class="tab" data-tab="shop">Магазин</button><button class="tab" data-tab="achievements">Достижения</button><button class="tab" data-tab="settings">Данные</button>
+</nav>
+<main>
+<section class="view active" id="view-overview">
+ <div class="grid">
+  <div class="stack">
+   <div class="section-head"><h3>Задания на сегодня</h3><button class="btn primary" data-open="tasks">+ Добавить</button></div>
+   <div class="card"><div class="section-head"><b>Прогресс дня</b><b id="dayPct">0%</b></div><div class="progress"><span id="dayBar" style="width:0%"></span></div><div class="small muted" id="dayCount" style="margin-top:8px">Выполнено 0 из 0</div><div id="todayTasks"></div></div>
+  </div>
+  <div class="stack"><div class="section-head"><h3>Развитие навыков</h3><button class="tiny" data-open="skills">Все →</button></div><div class="card" id="miniSkills"></div><div class="card"><b>Текущая цель</b><p class="small muted">Становись последовательнее: небольшие выполненные действия складываются в большой прогресс.</p><div class="small" id="completedTotal">Выполнено заданий: 0</div></div></div>
+ </div>
+</section>
+<section class="view" id="view-tasks">
+ <div class="grid">
+  <div class="card">
+   <h3 style="margin-top:0">Новое задание</h3>
+   <div class="field"><label for="taskTitle">Название</label><input id="taskTitle" maxlength="80" placeholder="Например, повторить тему по физике"></div>
+   <div class="form-grid">
+    <div class="field"><label for="taskCategory">Направление</label><select id="taskCategory"><option value="sport">🏃 Спорт</option><option value="study">📚 Учёба</option><option value="habits">⚡ Привычки</option><option value="growth">🧠 Личное развитие</option></select></div>
+    <div class="field"><label for="taskRepeat">Тип</label><select id="taskRepeat"><option value="daily">Ежедневное</option><option value="once">Разовое</option></select></div>
+   </div>
+   <div class="field"><label for="taskXp">Сложность / опыт</label><select id="taskXp"><option value="10">Лёгкое · 10 XP</option><option value="20" selected>Обычное · 20 XP</option><option value="30">Среднее · 30 XP</option><option value="50">Сложное · 50 XP</option><option value="75">Очень сложное · 75 XP</option><option value="100">Особое · 100 XP</option></select></div>
+   <button class="btn primary" id="addTask" style="width:100%">Создать задание</button><div class="notice" id="taskNotice"></div>
+  </div>
+  <div class="card"><div class="section-head"><h3>Список заданий</h3></div><div class="tabs" style="margin-bottom:5px"><button class="tab active" data-filter="all">Все</button><button class="tab" data-filter="active">Осталось</button><button class="tab" data-filter="done">Выполнено сегодня</button></div><div id="taskList"></div></div>
+ </div>
+</section>
+<section class="view" id="view-skills"><div class="card"><h3 style="margin-top:0">Характеристики персонажа</h3><p class="small muted">XP за выполненные задания одновременно повышает общий уровень и соответствующий навык. Каждые 200 XP навыка дают новый ранг.</p><div id="skillsList"></div></div></section>
+<section class="view" id="view-shop">
+ <div class="grid">
+  <div class="card"><h3 style="margin-top:0">Добавить награду</h3><div class="field"><label for="rewardTitle">Название</label><input id="rewardTitle" maxlength="60" placeholder="Например, вечер любимой игры"></div><div class="field"><label for="rewardPrice">Цена в монетах</label><input id="rewardPrice" type="number" min="1" max="99999" value="100"></div><button class="btn primary" id="addReward" style="width:100%">Добавить в магазин</button><div class="notice" id="shopNotice"></div></div>
+  <div class="card"><h3 style="margin-top:0">Магазин</h3><p class="small muted">Монеты начисляются из расчёта 1 монета за каждые 5 XP.</p><div id="shopList"></div></div>
+ </div>
+ <div class="card" style="margin-top:14px"><h3 style="margin-top:0">История покупок</h3><div id="purchaseHistory" class="small muted">Покупок пока нет.</div></div>
+</section>
+<section class="view" id="view-achievements"><div class="card"><h3 style="margin-top:0">Достижения</h3><p class="small muted">Открывай достижения по мере выполнения заданий и накопления опыта.</p><div id="achievementList"></div></div></section>
+<section class="view" id="view-settings">
+ <div class="grid">
+  <div class="card"><h3 style="margin-top:0">Резервная копия</h3><p class="small muted">Экспортируй данные перед очисткой браузера или переносом на другое устройство.</p><div class="backup"><button class="btn primary" id="exportBtn">Экспортировать JSON</button><button class="btn" id="importBtn">Импортировать JSON</button><input id="importFile" type="file" accept=".json,application/json" hidden></div><div class="notice" id="dataNotice"></div></div>
+  <div class="card"><h3 style="margin-top:0">О приложении</h3><p class="small muted">Life RPG 1.0 · Персональная версия</p><p class="small muted">Сейчас данные хранятся только в этом браузере на этом устройстве. Они не отправляются на сервер.</p><button class="btn danger" id="resetBtn">Сбросить весь прогресс</button></div>
+ </div>
+</section>
+</main>
+<div class="footer">LIFE RPG · BUILD YOURSELF, ONE QUEST AT A TIME</div>
+</div>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id), today=()=>{let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const cats={sport:{name:'Спорт',icon:'🏃'},study:{name:'Учёба',icon:'📚'},habits:{name:'Привычки',icon:'⚡'},growth:{name:'Личное развитие',icon:'🧠'}};
+const fresh=()=>({version:1,xp:0,coins:0,skills:{sport:0,study:0,habits:0,growth:0},tasks:[
+{id:1,title:'Тренировка по плану',category:'sport',repeat:'daily',xp:30,done:[]},
+{id:2,title:'Подготовка к физике',category:'study',repeat:'daily',xp:20,done:[]},
+{id:3,title:'Утренняя зарядка',category:'habits',repeat:'daily',xp:10,done:[]},
+{id:4,title:'Чтение 20 минут',category:'growth',repeat:'daily',xp:15,done:[]}
+],rewards:[{id:1,title:'Час свободного времени',price:40},{id:2,title:'Вечер игр',price:100},{id:3,title:'Небольшая покупка',price:250}],purchases:[],history:[],theme:'dark'});
+let state;
+try{state=JSON.parse(localStorage.getItem('life-rpg-data'))||fresh();if(!state.skills||!Array.isArray(state.tasks)||!Array.isArray(state.rewards))state=fresh()}catch(e){state=fresh()}
+const save=()=>localStorage.setItem('life-rpg-data',JSON.stringify(state));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const isDone=t=>t.done.includes(today());
+const notify=(id,msg)=>$(id).textContent=msg;
+function level(xp){let n=1,rest=xp,need=250;while(rest>=need){rest-=need;n++;need=250+(n-1)*100}return{n,rest,need}}
+function streak(){const dates=new Set(state.history.map(x=>x.date));let d=new Date();if(!dates.has(today()))d.setDate(d.getDate()-1);let n=0;while(dates.has(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))){n++;d.setDate(d.getDate()-1)}return n}
+function row(t,del=false){let done=isDone(t);return `<div class="task"><button class="check ${done?'done':''}" data-check="${t.id}" aria-label="Отметить">${done?'✓':''}</button><div class="task-main"><div class="task-title ${done?'done':''}">${esc(t.title)}</div><div class="meta"><span class="chip">${cats[t.category].icon} ${cats[t.category].name}</span><span class="chip">+${t.xp} XP</span><span class="chip">${t.repeat==='daily'?'Ежедневно':'Разовое'}</span></div></div>${del?`<button class="tiny" data-delete="${t.id}" aria-label="Удалить">✕</button>`:''}</div>`}
+function render(){
+ const l=level(state.xp);$('level').textContent=l.n;$('xpText').textContent=`${l.rest} / ${l.need} XP`;$('xpRemain').textContent=`${l.need-l.rest} XP до уровня`;$('xpBar').style.width=(l.rest/l.need*100)+'%';$('totalXp').textContent=state.xp.toLocaleString('ru-RU');$('coins').textContent=state.coins.toLocaleString('ru-RU');$('streak').textContent=streak();$('todayLabel').textContent=new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});
+ const active=state.tasks.filter(t=>t.active!==false),done=active.filter(isDone).length,pct=active.length?Math.round(done/active.length*100):0;$('dayPct').textContent=pct+'%';$('dayBar').style.width=pct+'%';$('dayCount').textContent=`Выполнено ${done} из ${active.length} активных заданий`;
+ $('todayTasks').innerHTML=active.length?active.map(t=>row(t)).join(''):'<div class="empty">Заданий пока нет. Добавь первое во вкладке «Задания».</div>';
+ $('miniSkills').innerHTML=Object.keys(cats).map(k=>`<div class="skill"><div class="skill-head"><span>${cats[k].icon} ${cats[k].name}</span><b>${state.skills[k]||0} XP</b></div><div class="progress"><span style="width:${Math.min(100,(state.skills[k]||0)%200/2)}%"></span></div></div>`).join('');
+ $('completedTotal').textContent='Выполнено заданий: '+state.history.length;
+ const filter=document.querySelector('[data-filter].active')?.dataset.filter||'all';let list=active.filter(t=>filter==='active'?!isDone(t):filter==='done'?isDone(t):true);$('taskList').innerHTML=list.length?list.map(t=>row(t,true)).join(''):'<div class="empty">Заданий в этой категории нет.</div>';
+ $('skillsList').innerHTML=Object.keys(cats).map(k=>{let v=state.skills[k]||0,rank=Math.floor(v/200)+1;return `<div class="skill"><div class="skill-head"><b>${cats[k].icon} ${cats[k].name}</b><span class="chip">Ранг ${rank}</span></div><div class="skill-head muted"><span>${v} XP</span><span>${v%200} / 200 XP</span></div><div class="progress"><span style="width:${(v%200)/2}%"></span></div></div>`}).join('');
+ $('shopList').innerHTML=state.rewards.length?state.rewards.map(r=>`<div class="reward"><div><b>${esc(r.title)}</b><div class="small muted">🪙 ${r.price}</div></div><button class="btn primary" data-buy="${r.id}" ${state.coins<r.price?'disabled':''}>Обменять</button></div>`).join(''):'<div class="empty">Пока нет наград.</div>';
+ $('purchaseHistory').innerHTML=state.purchases.length?state.purchases.slice().reverse().slice(0,8).map(p=>`<div class="reward"><span>${esc(p.title)}<br><span class="muted">${p.date}</span></span><b>−${p.price} 🪙</b></div>`).join(''):'Покупок пока нет.';
+ const total=state.history.length,ach=[['🌱','Первые шаги','Выполнить первое задание',total>=1],['📌','Постоянство','Выполнить 10 заданий',total>=10],['🏅','Опытный','Набрать 500 XP',state.xp>=500],['🔥','Неделя дисциплины','Серия из 7 дней',streak()>=7],['💎','Тысяча опыта','Набрать 1000 XP',state.xp>=1000],['🛍️','Первая покупка','Купить первую награду',state.purchases.length>=1],['🎯','Мастер заданий','Выполнить 50 заданий',total>=50]];
+ $('achievementList').innerHTML=ach.map(a=>`<div class="achievement"><span class="achievement-icon">${a[0]}</span><div style="flex:1"><b>${a[1]}</b><div class="small muted">${a[2]}</div></div><span class="status ${a[3]?'unlocked':''}">${a[3]?'Открыто':'Закрыто'}</span></div>`).join('');
+ document.body.dataset.theme=state.theme;document.documentElement.style.colorScheme=state.theme;
+ save();
+}
+function complete(id){let t=state.tasks.find(t=>t.id===id);if(!t)return;if(isDone(t)){t.done=t.done.filter(d=>d!==today());state.xp=Math.max(0,state.xp-t.xp);state.coins=Math.max(0,state.coins-Math.floor(t.xp/5));state.skills[t.category]=Math.max(0,(state.skills[t.category]||0)-t.xp);state.history=state.history.filter(h=>!(h.taskId===id&&h.date===today()));}else{t.done.push(today());let coin=Math.floor(t.xp/5);state.xp+=t.xp;state.coins+=coin;state.skills[t.category]=(state.skills[t.category]||0)+t.xp;state.history.push({taskId:id,date:today(),xp:t.xp});}render()}
+function openTab(name){document.querySelectorAll('.tab[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+name))}
+document.addEventListener('click',e=>{
+ const tab=e.target.closest('[data-tab]');if(tab){openTab(tab.dataset.tab);return}
+ const go=e.target.closest('[data-open]');if(go){openTab(go.dataset.open);$('taskTitle').focus();return}
+ const check=e.target.closest('[data-check]');if(check){complete(Number(check.dataset.check));return}
+ const del=e.target.closest('[data-delete]');if(del){let t=state.tasks.find(t=>t.id===Number(del.dataset.delete));if(t&&confirm('Удалить это задание из списка? Уже начисленный опыт сохранится.')){t.active=false;render()}return}
+ const buy=e.target.closest('[data-buy]');if(buy){let r=state.rewards.find(r=>r.id===Number(buy.dataset.buy));if(r&&state.coins>=r.price){state.coins-=r.price;state.purchases.push({title:r.title,price:r.price,date:today()});render()}return}
+ const filt=e.target.closest('[data-filter]');if(filt){document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b===filt));render();return}
+});
+$('addTask').addEventListener('click',()=>{let title=$('taskTitle').value.trim();if(!title){notify('taskNotice','Сначала введи название задания.');return}state.tasks.push({id:Date.now(),title,category:$('taskCategory').value,repeat:$('taskRepeat').value,xp:Number($('taskXp').value),done:[]});$('taskTitle').value='';notify('taskNotice','Задание добавлено.');render()});
+$('addReward').addEventListener('click',()=>{let title=$('rewardTitle').value.trim(),price=Number($('rewardPrice').value);if(!title||!Number.isInteger(price)||price<1||price>99999){notify('shopNotice','Проверь название и стоимость награды.');return}state.rewards.push({id:Date.now(),title,price});$('rewardTitle').value='';notify('shopNotice','Награда добавлена.');render()});
+$('themeBtn').addEventListener('click',()=>{state.theme=state.theme==='dark'?'light':'dark';if(state.theme==='light'){document.documentElement.style.colorScheme='light';document.documentElement.style.setProperty('--bg','#f3f5fb');document.documentElement.style.setProperty('--panel','#fff');document.documentElement.style.setProperty('--panel2','#eef1fa');document.documentElement.style.setProperty('--line','#dce1ed');document.documentElement.style.setProperty('--text','#182238');document.documentElement.style.setProperty('--muted','#65718a');document.body.style.background='linear-gradient(#e9edff,#f7f8fc)';}else location.reload();save()});
+$('exportBtn').addEventListener('click',()=>{let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='life-rpg-backup.json';a.click();URL.revokeObjectURL(url);notify('dataNotice','Резервная копия скачана.')});
+$('importBtn').addEventListener('click',()=>$('importFile').click());
+$('importFile').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(!Array.isArray(d.tasks)||!d.skills||typeof d.xp!=='number'||typeof d.coins!=='number'||!Array.isArray(d.rewards))throw Error();state=d;render();notify('dataNotice','Данные успешно импортированы.')}catch(err){notify('dataNotice','Файл не распознан как резервная копия Life RPG.')}e.target.value=''});
+$('resetBtn').addEventListener('click',()=>{if(confirm('Сбросить весь прогресс? Сначала экспортируй резервную копию, если она нужна.')){state=fresh();render();notify('dataNotice','Прогресс сброшен.')}});
+let installPrompt;$('installBtn').hidden=true;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installBtn').hidden=false});$('installBtn').addEventListener('click',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('installBtn').hidden=true});
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+render();
+})();
+</script>
+</body></html>
