@@ -1,0 +1,11 @@
+{
+  "name": "Прогресс — личная система развития",
+  "short_name": "Прогресс",
+  "description": "Планирование, привычки, опыт и личные достижения.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#15191d",
+  "theme_color": "#15191d",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
